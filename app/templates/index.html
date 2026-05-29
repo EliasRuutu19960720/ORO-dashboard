@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Overview — SN15 ORO{% endblock %}
+{% block content %}
+<div id="error-banner" class="error-banner hidden"></div>
+<section class="stats" id="stats"></section>
+<section class="grid-2">
+  <div class="panel">
+    <div class="panel-head"><h2>Running evaluations</h2></div>
+    <div class="scroll" id="running-list"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Pending</h2></div>
+    <div class="scroll" id="pending-list"></div>
+  </div>
+</section>
+<section class="panel">
+  <div class="panel-head"><h2>Top agents (preview)</h2><p id="leaderboard-meta"></p></div>
+  <div class="scroll scroll-lg" id="leaderboard-preview"></div>
+  <p class="panel-foot"><a href="/all-miners">View all miners →</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/home.js?v={{ static_version }}"></script>{% endblock %}
+

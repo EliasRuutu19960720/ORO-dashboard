@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}All Miners — SN15 ORO{% endblock %}
+{% block content %}
+<div id="error-banner" class="error-banner hidden"></div>
+<section class="toolbar-panel all-miners-search-bar">
+  <input type="search" id="miner-search" class="search-wide" placeholder="Search hotkey or agent name…" />
+  <button type="button" class="btn btn-accent" id="search-btn">Search</button>
+  <span id="miners-count" class="all-miners-count"></span>
+</section>
+<section class="panel panel--table page-fill">
+  <div class="scroll scroll-lg" id="all-miners-table"></div>
+  <div class="pagination">
+    <button type="button" class="btn" id="prev-page" disabled>Previous</button>
+    <span id="page-info"></span>
+    <button type="button" class="btn" id="next-page">Next</button>
+  </div>
+</section>
+
+<div id="all-miner-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="all-miner-modal-title">
+  <div class="modal-backdrop" data-close-all-miner></div>
+  <div class="modal-panel modal-panel-wide">
+    <div class="modal-head">
+      <h2 id="all-miner-modal-title">Miner details</h2>
+      <button type="button" class="modal-close" data-close-all-miner aria-label="Close">×</button>
+    </div>
+    <p class="modal-sub hint mono" id="all-miner-modal-meta"></p>
+    <div class="modal-body scroll scroll-lg" id="all-miner-modal-content"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/all_miners.js?v={{ static_version }}"></script>{% endblock %}

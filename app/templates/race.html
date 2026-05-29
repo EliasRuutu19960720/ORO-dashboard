@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Race — SN15 ORO{% endblock %}
+{% block content %}
+<div id="error-banner" class="error-banner hidden"></div>
+<section class="toolbar-panel">
+  <label for="race-select">Race number</label>
+  <select id="race-select" class="select-input"></select>
+  <button type="button" class="btn" id="refresh-race">Refresh</button>
+  <span id="race-status-badge" class="badge"></span>
+</section>
+<section class="panel page-fill">
+  <div class="panel-head"><h2>Race results</h2><p id="race-meta"></p></div>
+  <div class="toolbar"><input type="search" id="race-search" placeholder="Search agent or hotkey…" /></div>
+  <div class="scroll scroll-lg" id="race-results-table"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/race.js?v={{ static_version }}"></script>{% endblock %}

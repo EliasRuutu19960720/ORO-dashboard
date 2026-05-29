@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}My Miners — SN15 ORO{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/my_miners.css?v={{ static_version }}" />
+{% endblock %}
+{% block content %}
+<div id="error-banner" class="error-banner hidden"></div>
+<section class="my-miners-toolbar">
+  <div class="my-miners-toolbar-main my-miners-toolbar-dereg--empty">
+    <span class="dereg-strip-label">Deregistered</span>
+    <span id="deregistered-hotkeys-strip" class="deregistered-hotkeys-strip hidden" aria-label="Deregistered hotkeys"></span>
+  </div>
+  <div class="my-miners-toolbar-actions">
+    <button type="button" class="btn btn-accent my-miners-add-btn" id="open-add-miner">
+      <span class="my-miners-add-btn-label">+ Add miner</span>
+    </button>
+  </div>
+</section>
+<span id="hotkey-count-badge" class="visually-hidden" aria-hidden="true"></span>
+<section id="my-miners-content" class="page-fill"></section>
+
+<div id="add-miner-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="add-miner-modal-title">
+  <div class="modal-backdrop" data-close-add-miner></div>
+  <div class="modal-panel modal-panel-wide">
+    <div class="modal-head">
+      <h2 id="add-miner-modal-title">Your miner hotkeys</h2>
+      <button type="button" class="modal-close" data-close-add-miner aria-label="Close">×</button>
+    </div>
+    <div class="modal-body scroll">
+      <section class="miner-box miner-box-modal">
+        <p class="hint">
+          Add hotkeys one at a time or paste several (one per line). Each click on
+          <strong>Add hotkey</strong> keeps your previous hotkeys.
+        </p>
+        <div class="miner-row">
+          <input
+            type="text"
+            id="hotkey-add-input"
+            class="search-wide"
+            placeholder="Paste a hotkey (SS58)"
+          />
+          <input
+            type="text"
+            id="hotkey-name-input"
+            class="search-wide"
+            placeholder="Hotkey name (optional)"
+          />
+          <button type="button" class="btn btn-accent" id="add-hotkey">Add hotkey</button>
+        </div>
+        <p class="hint">Or paste multiple hotkeys below (one per line), then Save all:</p>
+        <textarea id="hotkeys-input" rows="4" placeholder="5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY&#10;5EF9gD3SXHCwpd2bx3SFYQbDL9piEQFRUEu4jniXJm7VUYLU"></textarea>
+        <div id="hotkey-chips" class="hotkey-chips" aria-label="Saved hotkeys"></div>
+        <div class="miner-row">
+          <button type="button" class="btn btn-accent" id="save-hotkeys">Save all &amp; load</button>
+          <button type="button" class="btn" id="clear-hotkeys">Clear all</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="dereg-hotkey-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dereg-hotkey-modal-title">
+  <div class="modal-backdrop" data-close-dereg-hotkey></div>
+  <div class="modal-panel modal-panel-wide">
+    <div class="modal-head">
+      <h2 id="dereg-hotkey-modal-title">Deregistered hotkey</h2>
+      <button type="button" class="modal-close" data-close-dereg-hotkey aria-label="Close">×</button>
+    </div>
+    <p class="modal-sub hint mono" id="dereg-hotkey-modal-meta"></p>
+    <div class="modal-body scroll scroll-lg" id="dereg-hotkey-modal-content"></div>
+  </div>
+</div>
+
+<div id="deregistered-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="deregistered-modal-title">
+  <div class="modal-backdrop" data-close-dereg-modal></div>
+  <div class="modal-panel modal-panel-wide">
+    <div class="modal-head">
+      <h2 id="deregistered-modal-title">Deregistered hotkeys</h2>
+      <button type="button" class="modal-close" data-close-dereg-modal aria-label="Close">×</button>
+    </div>
+    <p class="modal-sub hint" id="deregistered-modal-meta"></p>
+    <div class="modal-body scroll scroll-lg" id="deregistered-modal-content"></div>
+  </div>
+</div>
+
+<div id="hotkey-agents-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="hotkey-agents-modal-title">
+  <div class="modal-backdrop" data-close-hotkey-agents></div>
+  <div class="modal-panel modal-panel-wide">
+    <div class="modal-head">
+      <h2 id="hotkey-agents-modal-title">All agents</h2>
+      <button type="button" class="modal-close" data-close-hotkey-agents aria-label="Close">×</button>
+    </div>
+    <p class="modal-sub hint mono" id="hotkey-agents-modal-meta"></p>
+    <div class="modal-body scroll scroll-lg" id="hotkey-agents-modal-content"></div>
+  </div>
+</div>
+
+<div id="qualifiers-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qualifiers-modal-title">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="qualifiers-modal-title">My qualified agents</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+    </div>
+    <p class="modal-sub hint" id="qualifiers-modal-meta"></p>
+    <div class="modal-body scroll scroll-lg" id="qualifiers-modal-content"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/my_miners.js?v={{ static_version }}"></script>{% endblock %}

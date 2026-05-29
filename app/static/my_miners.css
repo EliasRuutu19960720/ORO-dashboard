@@ -1,0 +1,1016 @@
+/* My Miners table theme — loaded on /my-miners after styles.css */
+
+#my-miners-content {
+  --table-font: "Times New Roman", Times, serif;
+  --chip-radius: 999px;
+  --chip-pad-y: 0.22rem;
+  --chip-pad-x: 0.55rem;
+}
+
+.page-main:has(#my-miners-content) .my-miners-toolbar {
+
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.85rem;
+  align-items: center;
+
+}
+
+.page-main:has(#my-miners-content) .my-miners-toolbar-main {
+
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.page-main:has(#my-miners-content) .deregistered-hotkeys-strip {
+
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+
+}
+
+.page-main:has(#my-miners-content) .deregistered-hotkeys-strip::-webkit-scrollbar {
+
+  height: 4px;
+
+}
+
+.page-main:has(#my-miners-content) .deregistered-hotkeys-strip::-webkit-scrollbar-thumb {
+
+  background: #cbd5e1;
+  border-radius: 999px;
+
+}
+
+.page-main:has(#my-miners-content) .deregistered-hotkey-name {
+
+  border-radius: 999px;
+  min-width: 2rem;
+  height: auto;
+  min-height: 1.85rem;
+  padding: 0.24rem 0.65rem;
+  flex-shrink: 0;
+
+}
+
+.page-main:has(#my-miners-content) .my-miners-toolbar-actions {
+
+  flex-shrink: 0;
+
+}
+
+
+#my-miners-content .my-miners-unified {
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-card);
+  overflow: hidden;
+
+}
+
+#my-miners-content .my-miners-unified .scroll-lg,
+#my-miners-content .my-miners-unified #my-miners-table-wrap {
+
+  flex: 1;
+  max-height: calc(100vh - var(--nav-h) - 7.5rem);
+  padding: 0;
+  background: transparent;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+}
+
+#my-miners-content .my-miners-unified table.miner-table {
+
+  --table-font: "Times New Roman", Times, serif;
+  --chip-radius: 999px;
+  --chip-pad-y: 0.22rem;
+  --chip-pad-x: 0.55rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+  font-family: var(--table-font) !important;
+  font-size: 0.8125rem;
+  table-layout: fixed;
+  width: 100%;
+
+}
+
+/* Override global table/th/td rules (Times New Roman, generic padding) */
+#my-miners-content .my-miners-unified table.miner-table th,
+#my-miners-content .my-miners-unified table.miner-table td,
+#my-miners-content .my-miners-unified table.miner-table button {
+
+  font-family: var(--table-font) !important;
+
+}
+
+#my-miners-content .my-miners-unified table.miner-table thead th {
+
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.55rem 0.45rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #64748b;
+  background: rgba(248, 250, 252, 0.48);
+  backdrop-filter: blur(1px);
+  border: none;
+  border-bottom: 1px solid var(--table-border);
+  box-shadow: none;
+  white-space: nowrap;
+
+}
+
+#my-miners-content .my-miners-unified table.miner-table thead th.sortable-th:hover {
+
+  color: var(--accent-mid);
+  background: rgba(241, 245, 249, 0.92);
+
+}
+
+#my-miners-content .my-miners-unified table.miner-table thead th .sort-icon::after {
+
+  opacity: 0.4;
+  font-size: 0.55rem;
+
+}
+
+#my-miners-content .my-miners-unified table.miner-table thead th:nth-child(7) {
+
+  border-left: none;
+  padding-left: 0.45rem;
+
+}
+
+#my-miners-content .my-miners-unified table.miner-table thead th:nth-child(4),
+#my-miners-content .my-miners-unified table.miner-table thead th:nth-child(8) {
+
+  text-align: left;
+
+}
+
+#my-miners-content table.miner-table-unified tbody td.num {
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+#my-miners-content .my-miners-unified table.miner-table a {
+
+  text-decoration: none;
+
+}
+
+#my-miners-content table.miner-table-unified .miner-col-reg-index {
+
+  width: 5rem;
+
+}
+
+#my-miners-content table.miner-table-unified .miner-col-uid {
+
+  width: 3rem;
+
+}
+
+#my-miners-content table.miner-table-unified .miner-col-emission {
+
+  width: 5rem;
+
+}
+
+#my-miners-content table.miner-table-unified .miner-col-name {
+
+  width: 7rem;
+  text-align: left;
+
+}
+
+#my-miners-content table.miner-table-unified .miner-col-cooldown {
+
+  width: 5rem;
+
+}
+
+#my-miners-content table.miner-table-unified .miner-col-status {
+
+  width: 5.5rem;
+
+}
+
+#my-miners-content table.miner-table-unified tbody tr.my-miner-row td {
+
+  padding: 0.5rem 0.45rem;
+  vertical-align: middle;
+  background: var(--table-row);
+  border-top: 1px solid var(--table-border);
+  line-height: 1.35;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified tbody tr.my-miner-row:nth-child(even) td {
+
+  background: var(--table-row-alt);
+
+}
+
+#my-miners-content table.miner-table-unified tbody tr.my-miner-row:hover td {
+
+  background: var(--table-row-hover);
+
+}
+
+#my-miners-content table.miner-table-unified tbody tr.my-miner-row--qual td {
+
+  background: var(--table-row);
+
+}
+
+#my-miners-content table.miner-table-unified tbody tr.my-miner-row--qual:nth-child(even) td {
+
+  background: var(--table-row-alt);
+
+}
+
+#my-miners-content table.miner-table-unified tbody tr.my-miner-row--qual:hover td {
+
+  background: var(--table-row-hover);
+
+}
+
+#my-miners-content table.miner-table-unified tbody td.agent-col-name,
+#my-miners-content table.miner-table-unified tbody td.agent-col-ver,
+#my-miners-content table.miner-table-unified tbody td.agent-col-qual-score,
+#my-miners-content table.miner-table-unified tbody td.agent-col-qualified,
+#my-miners-content table.miner-table-unified tbody td.agent-col-qual-rank,
+#my-miners-content table.miner-table-unified tbody td.agent-col-race-score,
+#my-miners-content table.miner-table-unified tbody td.agent-col-race-num,
+#my-miners-content table.miner-table-unified tbody td.agent-col-src,
+#my-miners-content table.miner-table-unified tbody td.agent-col-more {
+
+  padding: 0.5rem 0.45rem;
+  font-size: inherit;
+  border-top: 1px solid var(--table-border);
+  background: inherit;
+  vertical-align: middle;
+
+}
+
+#my-miners-content table.miner-table-unified tbody td.agent-col-name {
+
+  border-left: none;
+  padding-left: 0.45rem;
+
+}
+
+#my-miners-content table.miner-table-unified tbody td.agents-cell--empty {
+
+  padding: 0.55rem 0.75rem;
+  text-align: center;
+  color: var(--text-dim);
+  white-space: normal;
+  line-height: 1.4;
+  font-size: 0.75rem;
+
+}
+
+#my-miners-content table.miner-table-unified tbody td.agents-cell--empty .agents-empty--inline {
+
+  margin: 0;
+  display: inline;
+  font-size: inherit;
+  white-space: normal;
+
+}
+
+#my-miners-content .miner-col-reg-index {
+
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text-muted);
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-reg-index-link,
+#my-miners-content table.miner-table-unified a.miner-uid-link,
+#my-miners-content table.miner-table-unified a.miner-emission-link {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-reg-index-link {
+
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-reg-index-link:hover {
+
+  color: var(--accent-mid);
+  background: #e0f2fe;
+  border-color: rgba(14, 138, 184, 0.28);
+  box-shadow: 0 1px 3px rgba(14, 138, 184, 0.12);
+
+}
+
+#my-miners-content .miner-reg-index-link {
+
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+
+}
+
+#my-miners-content .miner-reg-index-link:hover {
+
+  color: var(--accent-mid);
+
+}
+
+#my-miners-content .miner-col-uid {
+
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-uid-link {
+
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-uid-link:hover {
+
+  color: #0c4a6e;
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  box-shadow: 0 1px 3px rgba(14, 165, 233, 0.15);
+  text-decoration: none !important;
+
+}
+
+#my-miners-content .miner-uid-link {
+
+  color: var(--accent-mid);
+  font-weight: 600;
+  text-decoration: none;
+
+}
+
+#my-miners-content .miner-uid-link:hover {
+
+  color: var(--accent);
+  text-decoration: none;
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-uid-link--last {
+
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-style: normal;
+  font-weight: 500;
+
+}
+
+#my-miners-content .miner-uid-link--last {
+
+  color: var(--text-muted);
+  font-style: normal;
+  font-weight: 500;
+
+}
+
+#my-miners-content .miner-col-emission {
+
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-emission-link {
+
+  color: #0f766e;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+
+}
+
+#my-miners-content table.miner-table-unified a.miner-emission-link:hover {
+
+  color: #115e59;
+  background: #d1fae5;
+  border-color: #6ee7b7;
+  box-shadow: 0 1px 3px rgba(20, 184, 166, 0.18);
+  text-decoration: none !important;
+
+}
+
+#my-miners-content .miner-emission-link {
+
+  color: var(--green-mid);
+  text-decoration: none;
+  font-weight: 600;
+
+}
+
+#my-miners-content .miner-emission-link:hover {
+
+  color: var(--green);
+  text-decoration: none;
+
+}
+
+#my-miners-content .miner-col-name {
+
+  text-align: left;
+
+}
+
+#my-miners-content .miner-col-name .miner-name {
+
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+#my-miners-content .miner-col-name .miner-name--missing {
+
+  color: var(--text-dim);
+  font-weight: 500;
+
+}
+
+#my-miners-content .miner-col-cooldown {
+
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .cooldown-clock.mono,
+#my-miners-content table.miner-table-unified .cooldown-clock:not(.cooldown-ready) {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+
+}
+
+#my-miners-content .miner-col-cooldown .cooldown-clock:not(.cooldown-ready) {
+
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #b91c1c;
+
+}
+
+#my-miners-content table.miner-table-unified .cooldown-clock.cooldown-ready {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-family: var(--table-font) !important;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+
+}
+
+#my-miners-content .miner-col-cooldown .cooldown-clock.cooldown-ready {
+
+  font-size: 0.6875rem;
+
+}
+
+#my-miners-content .my-miners-unified .cooldown-cell .cooldown-clock:not(.cooldown-ready) {
+
+  font-weight: 600;
+  color: #b91c1c;
+
+}
+
+#my-miners-content .miner-col-status {
+
+  text-align: center;
+
+}
+
+#my-miners-content .miner-col-status .badge {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+
+}
+
+#my-miners-content .miner-col-status .badge.green {
+
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  color: #047857;
+  border: 1px solid #6ee7b7;
+
+}
+
+#my-miners-content .miner-col-status .badge.red {
+
+  background: var(--pill-danger-bg);
+  color: #b91c1c;
+  border: 1px solid var(--pill-danger-border);
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-name {
+
+  width: 6rem;
+  max-width: 6rem;
+  text-align: left;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-ver {
+
+  width: 2.5rem;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-qual-score {
+
+  width: 4rem;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-qualified {
+
+  width: 3rem;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-qual-rank {
+
+  width: 4rem;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-race-score {
+
+  width: 3.75rem;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-race-num {
+
+  width: 4rem;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-src {
+
+  width: 4.25rem;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-more {
+
+  width: 4.25rem;
+  text-align: center;
+
+}
+
+#my-miners-content .agent-qual-rank {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid rgba(180, 83, 9, 0.22);
+
+}
+
+#my-miners-content .agent-race-rank {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-mid);
+  background: var(--accent-soft);
+  border: 1px solid rgba(14, 138, 184, 0.2);
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-ver,
+#my-miners-content .agents-subtable .agent-col-ver {
+
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 0.75rem;
+  white-space: nowrap;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-qual-score,
+#my-miners-content .agents-subtable .agent-col-qual-score {
+
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-qualified,
+#my-miners-content .agents-subtable .agent-col-qualified {
+
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-qualified .agent-qual-icon,
+#my-miners-content .agents-subtable .agent-col-qualified .agent-qual-icon {
+
+  margin: 0 auto;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-qual-rank,
+#my-miners-content .agents-subtable .agent-col-qual-rank {
+
+  text-align: center;
+
+}
+
+#my-miners-content .agent-qual-icon {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  vertical-align: middle;
+
+}
+
+#my-miners-content .agent-qual-icon svg {
+
+  display: block;
+  width: 18px;
+  height: 18px;
+
+}
+
+#my-miners-content .agent-qual-icon--yes .agent-qual-box {
+
+  fill: #0e8ab8;
+  stroke: #087196;
+  stroke-width: 1;
+  filter: drop-shadow(0 1px 1px rgba(14, 138, 184, 0.22));
+
+}
+
+#my-miners-content .agent-qual-icon--yes .agent-qual-mark {
+
+  stroke: #ffffff;
+  stroke-width: 1.85;
+
+}
+
+#my-miners-content .agent-qual-icon--no .agent-qual-box {
+
+  fill: #ffffff;
+  stroke: #d5dde8;
+  stroke-width: 1;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-race-score,
+#my-miners-content .agents-subtable .agent-col-race-score {
+
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-race-num,
+#my-miners-content .agents-subtable .agent-col-race-num {
+
+  font-weight: 500;
+  text-align: center;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-src,
+#my-miners-content .agents-subtable .agent-col-src {
+
+  text-align: center;
+  white-space: nowrap;
+
+}
+
+#my-miners-content table.miner-table-unified .agent-col-more {
+
+  text-align: center;
+
+}
+
+#my-miners-content .agent-name-pill {
+
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #9d174d !important;
+  background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%) !important;
+  border: 1px solid rgba(219, 39, 119, 0.22) !important;
+  box-shadow: 0 1px 2px rgba(219, 39, 119, 0.08);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  user-select: text;
+
+}
+
+#my-miners-content table.miner-table-unified .btn.view-source-btn,
+#my-miners-content table.miner-table-unified .view-source-btn,
+#my-miners-content table.miner-table-unified .agents-view-btn,
+#my-miners-content table.miner-table-unified .agent-src-link {
+
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border-radius: var(--chip-radius);
+  font-family: var(--table-font) !important;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  vertical-align: middle;
+  border: none !important;
+  background: #0ea5e9 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(14, 165, 233, 0.35);
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+
+}
+
+#my-miners-content table.miner-table-unified .agents-view-btn {
+
+  background: #64748b !important;
+  box-shadow: 0 1px 3px rgba(100, 116, 139, 0.35);
+
+}
+
+#my-miners-content table.miner-table-unified .btn.view-source-btn:hover,
+#my-miners-content table.miner-table-unified .view-source-btn:hover,
+#my-miners-content table.miner-table-unified .agent-src-link:hover {
+
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+  transform: translateY(-1px);
+
+}
+
+#my-miners-content table.miner-table-unified .agents-view-btn:hover {
+
+  background: #475569 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(71, 85, 105, 0.35);
+  transform: translateY(-1px);
+
+}
+
+#my-miners-content table.miner-table-unified .btn.view-source-btn:active,
+#my-miners-content table.miner-table-unified .view-source-btn:active,
+#my-miners-content table.miner-table-unified .agents-view-btn:active,
+#my-miners-content table.miner-table-unified .agent-src-link:active {
+
+  transform: translateY(0);
+
+}
+
+#my-miners-content .agents-panel {
+
+  width: 100%;
+
+}
+
+#my-miners-content .agents-subtable {
+
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--table-font, var(--font));
+  font-size: 0.8125rem;
+  table-layout: auto;
+
+}
+
+#my-miners-content .agents-subtable thead th {
+
+  padding: 0.45rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+
+}
+
+#my-miners-content .agents-subtable thead th.sortable-th {
+
+  cursor: pointer;
+  user-select: none;
+
+}
+
+#my-miners-content .agents-subtable thead th.sortable-th:hover {
+
+  color: var(--accent-mid);
+  background: #e8f4fa;
+
+}
+
+#my-miners-content .agents-subtable tbody td {
+
+  padding: 0.5rem 0.5rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--table-row);
+
+}
+
+#my-miners-content .agents-subtable tbody tr.agent-subrow--qual td {
+
+  background: inherit;
+
+}
+
+#my-miners-content .agents-subtable tbody tr:hover td {
+
+  background: var(--table-row-hover);
+
+}
+
+#my-miners-content .agents-subtable .agent-col-name {
+
+  max-width: 8rem;
+  text-align: left;
+
+}
+
+#my-miners-content .agents-subtable .agent-col-more {
+
+  width: 0.5rem;
+  padding: 0;
+  border: none;
+
+}
+
+#my-miners-content .agents-subtable .agents-more-row td {
+
+  border-top: 1px dashed var(--border);
+  background: var(--bg-hover);
+  text-align: center;
+
+}
+
+#my-miners-content .agents-subtable .view-source-btn,
+#my-miners-content .agents-subtable .agents-view-btn,
+#my-miners-content .agents-subtable .agent-src-link {
+
+  font-size: 0.625rem;
+
+}
+
+#my-miners-content .agents-view-btn--solo {
+
+  display: inline-block;
+  margin: 0.5rem 0.75rem;
+
+}
